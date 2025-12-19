@@ -1,0 +1,97 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body{
+    background: linear-gradient(90deg, green, blue);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container-board{
+    width: 250px;
+    height: 250px;
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+
+}
+.cell.circle,
+.cell.x{
+    cursor: not-allowed;
+}
+
+/* cell */
+.cell{
+    border: 2px solid #fff;
+}
+.cell:nth-child(1),
+.cell:nth-child(2),
+.cell:nth-child(3){
+    border-top: none;
+}
+.cell:nth-child(1),
+.cell:nth-child(4),
+.cell:nth-child(7){
+    border-left: none;
+}
+.cell:nth-child(7),
+.cell:nth-child(8),
+.cell:nth-child(9){
+    border-bottom: none;
+}
+.cell:nth-child(3),
+.cell:nth-child(6),
+.cell:nth-child(9){
+    border-right: none;
+}
+.cell{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* X */
+.cell.x::before,
+.cell.x::after,
+.container-board.x .cell:not(.x):not(.circle)::after,
+.container-board.x .cell:not(.x):not(.circle)::before{
+    content: "";
+    width: calc(100px * 0.1);
+    height: calc(100px * 0.9);
+    background-color: #fff;
+    position: absolute;
+}
+.cell.x::before,
+.container-board.x .cell:not(.x):not(.circle):hover::before{
+    transform: rotate(45deg);
+}
+.cell.x::after,
+.container-board.x .cell:not(.x):not(.circle):hover::after{
+    transform: rotate(-45deg);
+}
+
+/* Circle */
+.cell.circle::before,
+.cell.circle::after,
+.container-board.circle .cell:not(.x):not(.circle):hover::after,
+.container-board.cicle .cell:not(.x):not(.circle):hover::after{
+    content: "";
+    width: calc(100px * 0.9);
+    height: calc(100px * 0.9);
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+}
+.container-board.x .cell:not(.x):not(.circle):hover::after,
+.container-board.x .cell:not(.x):not(.circle):hover::before,
+.container-board.circle .cell:not(.x):not(.circle):hover::after,
+.container-board.x .cell:not(.x):not(.circle):hover::before{
+    background: #00000070 !important;
+}
+.container-winner{
+    display: none;
+}
