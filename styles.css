@@ -8,8 +8,13 @@ body{
     background: linear-gradient(90deg, green, blue);
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+h1{
+  font-size: 3em;
+  color: #fff;
 }
 
 .container-board {
